@@ -1,0 +1,3764 @@
+<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Voice Notes Pro | ملاحظاتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&amp;family=Inter:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style data-stitch-css-vh="47250b87f04506f4===
+    :root {
+      --font-family: &#39;Cairo&#39;, &#39;Inter&#39;, -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-header: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      --text-header: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+
+      --cat-work: #2563eb;
+      --cat-work-bg: #eff6ff;
+      --cat-work-border: #bfdbfe;
+
+      --cat-home: #059669;
+      --cat-home-bg: #ecfdf5;
+      --cat-home-border: #a7f3d0;
+
+      --cat-gen: #7c3aed;
+      --cat-gen-bg: #f5f3ff;
+      --cat-gen-border: #ddd6fe;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #16a34a;
+      --warning: #d97706;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 36px -8px rgba(15, 23, 42, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #090d16;
+        --bg-surface: #151e2e;
+        --bg-header: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+        --text-header: #f1f5f9;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #64748b;
+        --border-color: #243044;
+
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+
+        --cat-work: #60a5fa;
+        --cat-work-bg: #1e3a8a33;
+        --cat-work-border: #2563eb55;
+
+        --cat-home: #34d399;
+        --cat-home-bg: #064e3b33;
+        --cat-home-border: #05966955;
+
+        --cat-gen: #a78bfa;
+        --cat-gen-bg: #4c1d9533;
+        --cat-gen-border: #7c3aed55;
+
+        --danger: #f87171;
+        --danger-bg: #450a0a44;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      padding-bottom: calc(130px + env(safe-area-inset-bottom, 16px));
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      border: none;
+      outline: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      min-height: 40px;
+      min-width: 40px;
+      border-radius: var(--radius-sm);
+    }
+    button:active { transform: scale(0.96); }
+
+    /* Header */
+    header {
+      background: var(--bg-header);
+      color: var(--text-header);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+      width: 100%;
+    }
+
+    .header-container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.45);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .lang-toggle-btn, .mic-status-header-pill, .reminders-counter-btn {
+      padding: 4px 9px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-height: 30px;
+      min-width: auto;
+      white-space: nowrap;
+    }
+
+    .lang-toggle-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .mic-status-header-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mic-status-header-pill.granted {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+    .mic-status-header-pill.denied {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+    }
+
+    .reminders-counter-btn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Main */
+    main {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Fallback Alert */
+    .fallback-voice-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .btn-resolve-mic {
+      background: #dc2626;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-height: 30px;
+    }
+
+    /* Actions Bar */
+    .actions-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 10px 36px 10px 68px;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.88rem;
+    }
+
+    .voice-search-btn {
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-page);
+      color: var(--primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      min-height: 30px;
+      min-width: 30px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      font-size: 0.84rem;
+    }
+    .voice-search-btn.listening {
+      background: #ef4444;
+      color: #fff;
+      border-color: #ef4444;
+      animation: pulseSearchMic 1s infinite;
+    }
+    @keyframes pulseSearchMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      background: none;
+      min-height: 24px;
+      min-width: 24px;
+      padding: 0;
+      display: none;
+      font-size: 0.8rem;
+    }
+
+    .btn-manual-add {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      padding: 0 15px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+      min-height: 42px;
+    }
+
+    /* 3 Places + All Tabs */
+    .category-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+    .cat-tab .counter {
+      background: rgba(100, 116, 139, 0.12);
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+    }
+    .cat-tab.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+    .cat-tab.active .counter { background: rgba(255, 255, 255, 0.22); }
+    .cat-tab[data-cat=&#34;work&#34;].active { background: var(--cat-work); border-color: var(--cat-work); color: #fff; }
+    .cat-tab[data-cat=&#34;home&#34;].active { background: var(--cat-home); border-color: var(--cat-home); color: #fff; }
+    .cat-tab[data-cat=&#34;gen&#34;].active { background: var(--cat-gen); border-color: var(--cat-gen); color: #fff; }
+
+    /* Reminders Strip */
+    .reminders-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reminders-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .reminders-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-clear-done-alarms {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      min-height: 26px;
+      min-width: auto;
+    }
+    .btn-clear-done-alarms:hover { color: var(--danger); }
+
+    .reminders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reminder-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border-right: 4px solid var(--warning);
+      font-size: 0.82rem;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .reminder-pill.overdue { border-right-color: var(--danger); background: var(--danger-bg); }
+    .reminder-pill.done { border-right-color: var(--success); opacity: 0.65; }
+    .reminder-pill-content {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      font-weight: 600;
+    }
+    .reminder-pill-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    /* Notes Grid &amp; Cards */
+    .notes-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .notes-container { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .note-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-right-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .note-card[data-cat=&#34;work&#34;] { border-right-color: var(--cat-work); }
+    .note-card[data-cat=&#34;home&#34;] { border-right-color: var(--cat-home); }
+    .note-card[data-cat=&#34;gen&#34;]  { border-right-color: var(--cat-gen); }
+    .note-card:hover { box-shadow: var(--shadow-md); }
+    .note-card.just-added { animation: highlightPop 0.9s ease-out; }
+
+    @keyframes highlightPop {
+      0% { transform: scale(0.97); box-shadow: 0 0 18px rgba(59, 130, 246, 0.35); }
+      100% { transform: scale(1); }
+    }
+
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .cat-badge.cat-work { background: var(--cat-work-bg); color: var(--cat-work); border-color: var(--cat-work-border); }
+    .cat-badge.cat-home { background: var(--cat-home-bg); color: var(--cat-home); border-color: var(--cat-home-border); }
+    .cat-badge.cat-gen  { background: var(--cat-gen-bg); color: var(--cat-gen); border-color: var(--cat-gen-border); }
+
+    .note-time-created {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .note-text {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+      font-weight: 600;
+      direction: auto;
+    }
+
+    .note-reminder-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      width: fit-content;
+      cursor: pointer;
+    }
+    .note-reminder-tag.overdue { background: var(--danger-bg); color: var(--danger); }
+    .note-reminder-tag.done { background: #ecfdf5; color: var(--success); }
+
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 8px;
+    }
+
+    .btn-icon {
+      background: transparent;
+      color: var(--text-secondary);
+      min-height: 34px;
+      min-width: 34px;
+      padding: 0 8px;
+      font-size: 0.92rem;
+      border-radius: 8px;
+    }
+    .btn-icon:hover { background: rgba(100, 116, 139, 0.1); }
+    .btn-icon.btn-delete:hover { color: var(--danger); background: var(--danger-bg); }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+    }
+    .empty-icon { font-size: 2.8rem; margin-bottom: 8px; }
+    .empty-title { font-size: 1rem; font-weight: 700; color: var(--text-secondary); }
+
+    /* Bottom Floating Mic Dock */
+    .bottom-voice-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(to top, var(--bg-page) 60%, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .mic-button-container {
+      position: relative;
+      pointer-events: auto;
+    }
+
+    .mic-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      box-shadow: 0 10px 28px -3px rgba(37, 99, 235, 0.55);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+    }
+
+    .mic-pulse-ring {
+      position: absolute;
+      inset: -9px;
+      border-radius: var(--radius-full);
+      border: 2.5px solid #3b82f6;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: pulseBreath 2.6s infinite;
+    }
+    @keyframes pulseBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.25; }
+      50% { transform: scale(1.12); opacity: 0.55; }
+    }
+
+    .mic-status-label {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-top: 8px;
+      font-weight: 700;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Active Listening Fullscreen Overlay */
+    .voice-active-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(32px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      color: #fff;
+    }
+    .voice-active-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .voice-modal-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .voice-modal-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .voice-modal-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .recording-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: blink 0.9s infinite alternate;
+    }
+    @keyframes blink { from { opacity: 0.3; } to { opacity: 1; } }
+
+    .voice-lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .voice-lang-opt {
+      background: transparent;
+      color: #cbd5e1;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-height: 28px;
+      min-width: auto;
+    }
+    .voice-lang-opt.active { background: #3b82f6; color: #fff; }
+
+    .voice-stop-hint {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .voice-stop-hint strong { color: #34d399; }
+
+    .waveform-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 52px;
+    }
+    .wave-bar {
+      width: 5px;
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+      border-radius: 99px;
+      animation: soundWave 1.1s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(1) { height: 14px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(2) { height: 32px; animation-delay: 0.25s; }
+    .wave-bar:nth-child(3) { height: 48px; animation-delay: 0.4s; }
+    .wave-bar:nth-child(4) { height: 24px; animation-delay: 0.15s; }
+    .wave-bar:nth-child(5) { height: 50px; animation-delay: 0.35s; }
+    .wave-bar:nth-child(6) { height: 36px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(7) { height: 16px; animation-delay: 0.3s; }
+    @keyframes soundWave { 0% { transform: scaleY(0.35); opacity: 0.5; } 100% { transform: scaleY(1.25); opacity: 1; } }
+
+    .voice-transcript-card {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-height: 150px;
+      max-height: 40vh;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .live-transcript-text {
+      font-size: 1.18rem;
+      line-height: 1.65;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
+      direction: auto;
+    }
+    .live-transcript-text.empty { color: #94a3b8; font-weight: 500; font-size: 1rem; }
+
+    .voice-modal-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+    }
+    .btn-stop-and-distribute {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      width: 100%;
+      padding: 13px;
+      border-radius: var(--radius-full);
+      font-size: 1.04rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+    }
+    .btn-cancel-voice { background: transparent; color: #94a3b8; padding: 6px 16px; font-size: 0.9rem; font-weight: 600; }
+
+    /* Modals */
+    .modal-overlay, .mic-permission-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .mic-permission-modal { z-index: 160; }
+    .modal-overlay.open, .mic-permission-modal.open { opacity: 1; pointer-events: auto; }
+
+    .modal-content, .mic-permission-card {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 460px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+    .form-textarea { min-height: 90px; resize: vertical; direction: auto; }
+
+    .place-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .place-pill-btn {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+    }
+    .place-pill-btn.active[data-place=&#34;work&#34;] { background: var(--cat-work-bg); color: var(--cat-work); border-color: var(--cat-work); }
+    .place-pill-btn.active[data-place=&#34;home&#34;] { background: var(--cat-home-bg); color: var(--cat-home); border-color: var(--cat-home); }
+    .place-pill-btn.active[data-place=&#34;gen&#34;]  { background: var(--cat-gen-bg); color: var(--cat-gen); border-color: var(--cat-gen); }
+
+    .reminder-input-row { display: flex; gap: 8px; align-items: center; }
+    .btn-clear-alarm {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      color: var(--danger);
+      padding: 0 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .btn-secondary { background: var(--bg-page); color: var(--text-primary); border: 1px solid var(--border-color); padding: 0 16px; font-weight: 700; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 0 20px; font-weight: 700; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 0 16px; font-weight: 700; }
+
+    .guide-step-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    /* Fullscreen Alarm */
+    .alarm-screen {
+      position: fixed;
+      inset: 0;
+      background: #7f1d1d;
+      color: #fff;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      animation: flashBg 1s infinite alternate;
+    }
+    .alarm-screen.active { display: flex; }
+    @keyframes flashBg { 0% { background: #7f1d1d; } 100% { background: #991b1b; } }
+    .alarm-icon-big { font-size: 3.8rem; animation: ringShake 0.4s infinite; margin-bottom: 12px; }
+    @keyframes ringShake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+    .alarm-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 8px; }
+    .alarm-category-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .alarm-note-text {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.2rem;
+      max-width: 480px;
+      width: 100%;
+      margin-bottom: 24px;
+      max-height: 38vh;
+      overflow-y: auto;
+      font-weight: 600;
+      direction: auto;
+    }
+    .alarm-controls { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 300px; }
+    .btn-alarm-dismiss { background: #10b981; color: #fff; font-size: 1.1rem; font-weight: 800; padding: 13px; border-radius: var(--radius-md); }
+    .btn-alarm-snooze { background: rgba(255, 255, 255, 0.25); color: #fff; font-size: 1rem; font-weight: 700; padding: 11px; border-radius: var(--radius-md); }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: calc(66px + env(safe-area-inset-top, 0px));
+      left: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 120;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: auto;
+      border: 1px solid #334155;
+      max-width: 440px;
+      width: 100%;
+    }
+    .toast-undo {
+      background: #3b82f6;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      min-height: 28px;
+    }
+  ">
+    :root {
+      --font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-header: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+      --text-header: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+
+      --cat-work: #2563eb;
+      --cat-work-bg: #eff6ff;
+      --cat-work-border: #bfdbfe;
+
+      --cat-home: #059669;
+      --cat-home-bg: #ecfdf5;
+      --cat-home-border: #a7f3d0;
+
+      --cat-gen: #7c3aed;
+      --cat-gen-bg: #f5f3ff;
+      --cat-gen-border: #ddd6fe;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #16a34a;
+      --warning: #d97706;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 36px -8px rgba(15, 23, 42, 0.18);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #090d16;
+        --bg-surface: #151e2e;
+        --bg-header: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+        --text-header: #f1f5f9;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #64748b;
+        --border-color: #243044;
+
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+
+        --cat-work: #60a5fa;
+        --cat-work-bg: #1e3a8a33;
+        --cat-work-border: #2563eb55;
+
+        --cat-home: #34d399;
+        --cat-home-bg: #064e3b33;
+        --cat-home-border: #05966955;
+
+        --cat-gen: #a78bfa;
+        --cat-gen-bg: #4c1d9533;
+        --cat-gen-border: #7c3aed55;
+
+        --danger: #f87171;
+        --danger-bg: #450a0a44;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 884px;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      padding-bottom: calc(130px + env(safe-area-inset-bottom, 16px));
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      border: none;
+      outline: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      min-height: 40px;
+      min-width: 40px;
+      border-radius: var(--radius-sm);
+    }
+    button:active { transform: scale(0.96); }
+
+    /* Header */
+    header {
+      background: var(--bg-header);
+      color: var(--text-header);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+      width: 100%;
+    }
+
+    .header-container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(59, 130, 246, 0.45);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .lang-toggle-btn, .mic-status-header-pill, .reminders-counter-btn {
+      padding: 4px 9px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 700;
+      min-height: 30px;
+      min-width: auto;
+      white-space: nowrap;
+    }
+
+    .lang-toggle-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .mic-status-header-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .mic-status-header-pill.granted {
+      background: rgba(22, 163, 74, 0.22);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+    .mic-status-header-pill.denied {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+    }
+
+    .reminders-counter-btn {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Main */
+    main {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Fallback Alert */
+    .fallback-voice-alert {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .btn-resolve-mic {
+      background: #dc2626;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-height: 30px;
+    }
+
+    /* Actions Bar */
+    .actions-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      padding: 10px 36px 10px 68px;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.88rem;
+    }
+
+    .voice-search-btn {
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-page);
+      color: var(--primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      min-height: 30px;
+      min-width: 30px;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      font-size: 0.84rem;
+    }
+    .voice-search-btn.listening {
+      background: #ef4444;
+      color: #fff;
+      border-color: #ef4444;
+      animation: pulseSearchMic 1s infinite;
+    }
+    @keyframes pulseSearchMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      left: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      background: none;
+      min-height: 24px;
+      min-width: 24px;
+      padding: 0;
+      display: none;
+      font-size: 0.8rem;
+    }
+
+    .btn-manual-add {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      padding: 0 15px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
+      min-height: 42px;
+    }
+
+    /* 3 Places + All Tabs */
+    .category-tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+
+    .cat-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      min-height: 36px;
+    }
+    .cat-tab .counter {
+      background: rgba(100, 116, 139, 0.12);
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+    }
+    .cat-tab.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+    .cat-tab.active .counter { background: rgba(255, 255, 255, 0.22); }
+    .cat-tab[data-cat="work"].active { background: var(--cat-work); border-color: var(--cat-work); color: #fff; }
+    .cat-tab[data-cat="home"].active { background: var(--cat-home); border-color: var(--cat-home); color: #fff; }
+    .cat-tab[data-cat="gen"].active { background: var(--cat-gen); border-color: var(--cat-gen); color: #fff; }
+
+    /* Reminders Strip */
+    .reminders-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reminders-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .reminders-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-clear-done-alarms {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      min-height: 26px;
+      min-width: auto;
+    }
+    .btn-clear-done-alarms:hover { color: var(--danger); }
+
+    .reminders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reminder-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      border-right: 4px solid var(--warning);
+      font-size: 0.82rem;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .reminder-pill.overdue { border-right-color: var(--danger); background: var(--danger-bg); }
+    .reminder-pill.done { border-right-color: var(--success); opacity: 0.65; }
+    .reminder-pill-content {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      font-weight: 600;
+    }
+    .reminder-pill-time {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    /* Notes Grid & Cards */
+    .notes-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .notes-container { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .note-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-right-width: 4px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .note-card[data-cat="work"] { border-right-color: var(--cat-work); }
+    .note-card[data-cat="home"] { border-right-color: var(--cat-home); }
+    .note-card[data-cat="gen"]  { border-right-color: var(--cat-gen); }
+    .note-card:hover { box-shadow: var(--shadow-md); }
+    .note-card.just-added { animation: highlightPop 0.9s ease-out; }
+
+    @keyframes highlightPop {
+      0% { transform: scale(0.97); box-shadow: 0 0 18px rgba(59, 130, 246, 0.35); }
+      100% { transform: scale(1); }
+    }
+
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid;
+    }
+    .cat-badge.cat-work { background: var(--cat-work-bg); color: var(--cat-work); border-color: var(--cat-work-border); }
+    .cat-badge.cat-home { background: var(--cat-home-bg); color: var(--cat-home); border-color: var(--cat-home-border); }
+    .cat-badge.cat-gen  { background: var(--cat-gen-bg); color: var(--cat-gen); border-color: var(--cat-gen-border); }
+
+    .note-time-created {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .note-text {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+      font-weight: 600;
+      direction: auto;
+    }
+
+    .note-reminder-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      width: fit-content;
+      cursor: pointer;
+    }
+    .note-reminder-tag.overdue { background: var(--danger-bg); color: var(--danger); }
+    .note-reminder-tag.done { background: #ecfdf5; color: var(--success); }
+
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 8px;
+    }
+
+    .btn-icon {
+      background: transparent;
+      color: var(--text-secondary);
+      min-height: 34px;
+      min-width: 34px;
+      padding: 0 8px;
+      font-size: 0.92rem;
+      border-radius: 8px;
+    }
+    .btn-icon:hover { background: rgba(100, 116, 139, 0.1); }
+    .btn-icon.btn-delete:hover { color: var(--danger); background: var(--danger-bg); }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+    }
+    .empty-icon { font-size: 2.8rem; margin-bottom: 8px; }
+    .empty-title { font-size: 1rem; font-weight: 700; color: var(--text-secondary); }
+
+    /* Bottom Floating Mic Dock */
+    .bottom-voice-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 0 calc(14px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(to top, var(--bg-page) 60%, transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .mic-button-container {
+      position: relative;
+      pointer-events: auto;
+    }
+
+    .mic-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      box-shadow: 0 10px 28px -3px rgba(37, 99, 235, 0.55);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+    }
+
+    .mic-pulse-ring {
+      position: absolute;
+      inset: -9px;
+      border-radius: var(--radius-full);
+      border: 2.5px solid #3b82f6;
+      opacity: 0.35;
+      pointer-events: none;
+      animation: pulseBreath 2.6s infinite;
+    }
+    @keyframes pulseBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.25; }
+      50% { transform: scale(1.12); opacity: 0.55; }
+    }
+
+    .mic-status-label {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      margin-top: 8px;
+      font-weight: 700;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Active Listening Fullscreen Overlay */
+    .voice-active-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(32px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      color: #fff;
+    }
+    .voice-active-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .voice-modal-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .voice-modal-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .voice-modal-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .recording-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: blink 0.9s infinite alternate;
+    }
+    @keyframes blink { from { opacity: 0.3; } to { opacity: 1; } }
+
+    .voice-lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .voice-lang-opt {
+      background: transparent;
+      color: #cbd5e1;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      min-height: 28px;
+      min-width: auto;
+    }
+    .voice-lang-opt.active { background: #3b82f6; color: #fff; }
+
+    .voice-stop-hint {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .voice-stop-hint strong { color: #34d399; }
+
+    .waveform-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 52px;
+    }
+    .wave-bar {
+      width: 5px;
+      background: linear-gradient(180deg, #60a5fa, #3b82f6);
+      border-radius: 99px;
+      animation: soundWave 1.1s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(1) { height: 14px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(2) { height: 32px; animation-delay: 0.25s; }
+    .wave-bar:nth-child(3) { height: 48px; animation-delay: 0.4s; }
+    .wave-bar:nth-child(4) { height: 24px; animation-delay: 0.15s; }
+    .wave-bar:nth-child(5) { height: 50px; animation-delay: 0.35s; }
+    .wave-bar:nth-child(6) { height: 36px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(7) { height: 16px; animation-delay: 0.3s; }
+    @keyframes soundWave { 0% { transform: scaleY(0.35); opacity: 0.5; } 100% { transform: scaleY(1.25); opacity: 1; } }
+
+    .voice-transcript-card {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-height: 150px;
+      max-height: 353px;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .live-transcript-text {
+      font-size: 1.18rem;
+      line-height: 1.65;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
+      direction: auto;
+    }
+    .live-transcript-text.empty { color: #94a3b8; font-weight: 500; font-size: 1rem; }
+
+    .voice-modal-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+    }
+    .btn-stop-and-distribute {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      width: 100%;
+      padding: 13px;
+      border-radius: var(--radius-full);
+      font-size: 1.04rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+    }
+    .btn-cancel-voice { background: transparent; color: #94a3b8; padding: 6px 16px; font-size: 0.9rem; font-weight: 600; }
+
+    /* Modals */
+    .modal-overlay, .mic-permission-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .mic-permission-modal { z-index: 160; }
+    .modal-overlay.open, .mic-permission-modal.open { opacity: 1; pointer-events: auto; }
+
+    .modal-content, .mic-permission-card {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 460px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      max-height: 795px;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+    }
+    .modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+    .form-textarea { min-height: 90px; resize: vertical; direction: auto; }
+
+    .place-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .place-pill-btn {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+    }
+    .place-pill-btn.active[data-place="work"] { background: var(--cat-work-bg); color: var(--cat-work); border-color: var(--cat-work); }
+    .place-pill-btn.active[data-place="home"] { background: var(--cat-home-bg); color: var(--cat-home); border-color: var(--cat-home); }
+    .place-pill-btn.active[data-place="gen"]  { background: var(--cat-gen-bg); color: var(--cat-gen); border-color: var(--cat-gen); }
+
+    .reminder-input-row { display: flex; gap: 8px; align-items: center; }
+    .btn-clear-alarm {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      color: var(--danger);
+      padding: 0 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .btn-secondary { background: var(--bg-page); color: var(--text-primary); border: 1px solid var(--border-color); padding: 0 16px; font-weight: 700; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 0 20px; font-weight: 700; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 0 16px; font-weight: 700; }
+
+    .guide-step-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    /* Fullscreen Alarm */
+    .alarm-screen {
+      position: fixed;
+      inset: 0;
+      background: #7f1d1d;
+      color: #fff;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      animation: flashBg 1s infinite alternate;
+    }
+    .alarm-screen.active { display: flex; }
+    @keyframes flashBg { 0% { background: #7f1d1d; } 100% { background: #991b1b; } }
+    .alarm-icon-big { font-size: 3.8rem; animation: ringShake 0.4s infinite; margin-bottom: 12px; }
+    @keyframes ringShake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+    .alarm-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 8px; }
+    .alarm-category-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .alarm-note-text {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 18px;
+      border-radius: var(--radius-md);
+      font-size: 1.2rem;
+      max-width: 480px;
+      width: 100%;
+      margin-bottom: 24px;
+      max-height: 335px;
+      overflow-y: auto;
+      font-weight: 600;
+      direction: auto;
+    }
+    .alarm-controls { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 300px; }
+    .btn-alarm-dismiss { background: #10b981; color: #fff; font-size: 1.1rem; font-weight: 800; padding: 13px; border-radius: var(--radius-md); }
+    .btn-alarm-snooze { background: rgba(255, 255, 255, 0.25); color: #fff; font-size: 1rem; font-weight: 700; padding: 11px; border-radius: var(--radius-md); }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      top: calc(66px + env(safe-area-inset-top, 0px));
+      left: 16px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 120;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: auto;
+      border: 1px solid #334155;
+      max-width: 440px;
+      width: 100%;
+    }
+    .toast-undo {
+      background: #3b82f6;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="brand-title">
+        <span class="brand-logo-badge">
+          <svg fill="none" height="18" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewBox="0 0 24 24" width="18">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" x2="12" y1="19" y2="22"></line>
+          </svg>
+        </span>
+        <span>ملاحظاتي</span>
+      </div>
+      <div class="header-meta">
+        <button class="lang-toggle-btn" id="headerLangToggle" title="تبديل لغة المايك">عربي | AR</button>
+        <button class="mic-status-header-pill" id="headerMicStatusBtn" style="display:inline-flex;align-items:center;gap:4px;">
+          <span id="headerMicStatusIcon" style="display:inline-flex;align-items:center;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg></span>
+          <span id="headerMicStatusText">المايك</span>
+        </button>
+        <button class="reminders-counter-btn" id="remindersCounterBtn" title="التنبيهات" style="display:inline-flex;align-items:center;gap:4px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+          <span id="upcomingRemindersCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <main>
+    <div class="fallback-voice-alert" id="speechUnsupportedWarning">
+      <span>المايك محظور أو غير مفعل</span>
+      <button class="btn-resolve-mic" id="btnOpenPermissionGuideBanner" type="button">تفعيل</button>
+    </div>
+
+    <div class="actions-bar">
+      <div class="search-wrapper">
+        <span class="search-icon" style="display:inline-flex;align-items:center;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </span>
+        <input class="search-input" id="searchInput" placeholder="بحث... / Search..." type="text">
+        <button class="clear-search-btn" id="clearSearchBtn" title="مسح">✕</button>
+        <button class="voice-search-btn" id="voiceSearchBtn" title="بحث بالصوت / Voice Search" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+        </button>
+      </div>
+      <button class="btn-manual-add" id="btnOpenManualAdd">+ جديدة</button>
+    </div>
+
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="all">
+        <span>الكل / All</span>
+        <span class="counter" id="countAll">0</span>
+      </button>
+      <button class="cat-tab" data-cat="work">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        <span>الشغل / Work</span>
+        <span class="counter" id="countWork">0</span>
+      </button>
+      <button class="cat-tab" data-cat="home">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>البيت / Home</span>
+        <span class="counter" id="countHome">0</span>
+      </button>
+      <button class="cat-tab" data-cat="gen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
+        <span>عام / General</span>
+        <span class="counter" id="countGen">0</span>
+      </button>
+    </div>
+
+    <section class="reminders-section" id="remindersSection" style="display:none;">
+      <div class="reminders-header">
+        <div class="reminders-section-title" style="display:flex;align-items:center;gap:6px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path></svg>
+          <span>التنبيهات / Alarms</span>
+        </div>
+        <button type="button" class="btn-clear-done-alarms" id="btnClearDoneAlarms" style="display:none;">مسح المنتهي</button>
+      </div>
+      <div class="reminders-list" id="remindersList"></div>
+    </section>
+
+    <section class="notes-container" id="notesContainer"></section>
+  </main>
+
+  <div class="bottom-voice-dock">
+    <div class="mic-button-container">
+      <button aria-label="تسجيل صوتي" class="mic-btn" id="voiceMicBtn">
+        <svg fill="none" height="32" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewBox="0 0 24 24" width="32">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" x2="12" y1="19" y2="22"></line>
+        </svg>
+      </button>
+      <div class="mic-pulse-ring"></div>
+    </div>
+    <div class="mic-status-label" id="micStatusText">
+      <span>اضغط وتكلم • قل «تمام كده» أو «finished» للحفظ</span>
+    </div>
+  </div>
+
+  <!-- Active Listening Overlay -->
+  <div class="voice-active-overlay" id="voiceActiveOverlay">
+    <div class="voice-modal-top">
+      <div class="voice-modal-controls-row">
+        <div class="voice-modal-status-badge">
+          <span class="recording-dot"></span>
+          <span id="voiceModalStatusLabel">المايك مفتوح...</span>
+        </div>
+        <div class="voice-lang-switch" id="voiceLangSwitch">
+          <button type="button" class="voice-lang-opt active" data-lang="ar-EG">عربي</button>
+          <button type="button" class="voice-lang-opt" data-lang="en-US">English</button>
+        </div>
+      </div>
+      <div class="voice-stop-hint">
+        المايك مفتوح — قل <strong>&#34;تمام كده&#34;</strong> أو <strong>&#34;finished&#34;</strong> عند الانتهاء
+      </div>
+      <div id="micLevelHint" style="font-size:0.78rem; color:#94a3b8; font-weight:600; margin-top:4px;">تحدث بصوتك الطبيعي...</div>
+    </div>
+
+    <div class="waveform-container" id="waveformContainer">
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+
+    <div class="voice-transcript-card">
+      <div class="live-transcript-text empty" id="liveTranscribedText">
+        تحدث الآن... Speak now...
+      </div>
+    </div>
+
+    <div class="voice-modal-actions">
+      <button class="btn-stop-and-distribute" id="btnFinishSpeech">✓ حفظ الآن / Save Now</button>
+      <button class="btn-cancel-voice" id="btnCancelSpeech">إلغاء / Cancel</button>
+    </div>
+  </div>
+
+  <!-- Mic Permission Modal -->
+  <div class="mic-permission-modal" id="micPermissionModal">
+    <div class="mic-permission-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--danger);">🎙️ تفعيل المايكروفون</h3>
+        <button id="btnClosePermissionModal" style="background:none; color:var(--text-muted); font-size:1.1rem; min-height:32px; min-width:32px;">✕</button>
+      </div>
+      <div class="guide-step-box">
+        <strong>iPhone (Safari):</strong> اضغط <strong>aA</strong> بجانب الرابط ← إعدادات الموقع ← الميكروفون ← سماح.
+      </div>
+      <div class="guide-step-box">
+        <strong>Android (Chrome):</strong> اضغط أيقونة القفل 🔒 بجانب الرابط ← الأذونات ← الميكروفون ← سماح.
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" id="btnRetryPermission" style="width:100%; border-radius:var(--radius-full);" type="button">🔄 إعادة المحاولة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Note Modal -->
+  <div class="modal-overlay" id="noteModal">
+    <div class="modal-content">
+      <h3 class="modal-title" id="noteModalTitle">📝 ملاحظة جديدة</h3>
+      <form id="noteForm">
+        <input id="editNoteId" type="hidden" value>
+        <div class="form-group">
+          <label class="form-label" for="noteTextInput">الملاحظة / Note</label>
+          <textarea class="form-textarea" id="noteTextInput" placeholder="اكتب هنا... / Write here..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المكان / Place</label>
+          <div class="place-selector" id="placeSelector">
+            <button type="button" class="place-pill-btn" data-place="work">💼 الشغل</button>
+            <button type="button" class="place-pill-btn" data-place="home">🏡 البيت</button>
+            <button type="button" class="place-pill-btn active" data-place="gen">📝 عام</button>
+          </div>
+          <input type="hidden" id="noteCategorySelect" value="gen">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="noteReminderInput">المنبه / Alarm</label>
+          <div class="reminder-input-row">
+            <input class="form-input" id="noteReminderInput" type="datetime-local">
+            <button type="button" class="btn-clear-alarm" id="btnClearAlarm" title="مسح المنبه">مسح</button>
+          </div>
+          <button type="button" id="btnSyncPhoneCalendar" style="margin-top:8px; width:100%; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; border-radius:8px; font-size:0.8rem; font-weight:700; padding:7px 10px; min-height:36px;">📅 تفعيل في تقويم ومنبه الهاتف (يعمل والموقع مغلق)</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-secondary" id="btnCancelNoteModal" type="button">إلغاء</button>
+          <button class="btn-primary" type="submit">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-content" style="max-width:360px;">
+      <h3 class="modal-title" style="color:var(--danger);">🗑️ حذف الملاحظة</h3>
+      <p style="font-size:0.92rem; color:var(--text-secondary);">هل تريد حذف هذه الملاحظة؟</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="btnCancelDelete" type="button">تراجع</button>
+        <button class="btn-danger" id="btnConfirmDelete" type="button">حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice Alarm Confirmation Modal -->
+  <div class="modal-overlay" id="alarmConfirmModal">
+    <div class="modal-content" style="max-width:380px;">
+      <h3 class="modal-title" style="color:#d97706;">⏰ تأكيد موعد المنبه / Confirm Alarm</h3>
+      <div id="alarmConfirmTimeDisplay" style="background:#fffbeb; border:1px solid #fde68a; color:#92400e; padding:12px 14px; border-radius:10px; font-weight:800; font-size:1rem; text-align:center; margin-bottom:10px;"></div>
+      <div id="alarmConfirmNotePreview" style="background:var(--bg-page); border:1px solid var(--border-color); padding:10px 12px; border-radius:8px; font-size:0.9rem; color:var(--text-primary); margin-bottom:10px; direction:auto;"></div>
+      <div id="alarmConfirmVoiceStatus" style="font-size:0.8rem; color:var(--primary); font-weight:700; text-align:center; margin-bottom:12px;">🎙️ جاري نطق الموعد للتأكيد... قل «نعم» أو «تأكيد»</div>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button class="btn-secondary" id="btnCancelAlarmConfirm" type="button">إلغاء / Cancel</button>
+        <button class="btn-secondary" id="btnEditAlarmConfirm" type="button">تعديل / Edit</button>
+        <button class="btn-primary" id="btnAcceptAlarmConfirm" type="button">✓ تأكيد / Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Alarm Screen -->
+  <div class="alarm-screen" id="alarmScreen">
+    <div class="alarm-icon-big">⏰</div>
+    <div class="alarm-title">حان موعد التنبيه!</div>
+    <div class="alarm-category-badge" id="alarmCategoryBadge">عام</div>
+    <div class="alarm-note-text" id="alarmNoteBody">...</div>
+    <div class="alarm-controls">
+      <button class="btn-alarm-dismiss" id="btnAlarmDone">✓ إيقاف المنبه</button>
+      <button class="btn-alarm-snooze" id="btnAlarmSnooze">💤 غفوة 5 دقائق</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'vnotes_pro_data_v1';
+    const LANG_STORAGE_KEY = 'vnotes_speech_lang_v1';
+    let notes = [];
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let lastDeletedNote = null;
+    let lastDeletedBatch = null;
+    let micPermissionState = 'prompt';
+    let speechLang = localStorage.getItem(LANG_STORAGE_KEY) || 'ar-EG';
+
+    const CATEGORIES = {
+      work: { name: 'الشغل / Work', icon: '💼', colorClass: 'cat-work' },
+      home: { name: 'البيت / Home', icon: '🏡', colorClass: 'cat-home' },
+      gen:  { name: 'عام / General', icon: '📝', colorClass: 'cat-gen' }
+    };
+
+    const dateFormatter = new Intl.DateTimeFormat('ar-EG', {
+      day: 'numeric',
+      month: 'short',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+
+    const el = {
+      notesContainer: document.getElementById('notesContainer'),
+      upcomingRemindersCount: document.getElementById('upcomingRemindersCount'),
+      remindersCounterBtn: document.getElementById('remindersCounterBtn'),
+      remindersSection: document.getElementById('remindersSection'),
+      remindersList: document.getElementById('remindersList'),
+      btnClearDoneAlarms: document.getElementById('btnClearDoneAlarms'),
+      categoryTabs: document.getElementById('categoryTabs'),
+      countAll: document.getElementById('countAll'),
+      countWork: document.getElementById('countWork'),
+      countHome: document.getElementById('countHome'),
+      countGen: document.getElementById('countGen'),
+      searchInput: document.getElementById('searchInput'),
+      clearSearchBtn: document.getElementById('clearSearchBtn'),
+      voiceSearchBtn: document.getElementById('voiceSearchBtn'),
+      btnOpenManualAdd: document.getElementById('btnOpenManualAdd'),
+      headerLangToggle: document.getElementById('headerLangToggle'),
+
+      voiceMicBtn: document.getElementById('voiceMicBtn'),
+      micStatusText: document.getElementById('micStatusText'),
+      speechUnsupportedWarning: document.getElementById('speechUnsupportedWarning'),
+      btnOpenPermissionGuideBanner: document.getElementById('btnOpenPermissionGuideBanner'),
+      headerMicStatusBtn: document.getElementById('headerMicStatusBtn'),
+      headerMicStatusIcon: document.getElementById('headerMicStatusIcon'),
+      headerMicStatusText: document.getElementById('headerMicStatusText'),
+      voiceActiveOverlay: document.getElementById('voiceActiveOverlay'),
+      voiceModalStatusLabel: document.getElementById('voiceModalStatusLabel'),
+      voiceLangSwitch: document.getElementById('voiceLangSwitch'),
+      micLevelHint: document.getElementById('micLevelHint'),
+      waveformContainer: document.getElementById('waveformContainer'),
+      liveTranscribedText: document.getElementById('liveTranscribedText'),
+      btnFinishSpeech: document.getElementById('btnFinishSpeech'),
+      btnCancelSpeech: document.getElementById('btnCancelSpeech'),
+
+      micPermissionModal: document.getElementById('micPermissionModal'),
+      btnClosePermissionModal: document.getElementById('btnClosePermissionModal'),
+      btnRetryPermission: document.getElementById('btnRetryPermission'),
+
+      noteModal: document.getElementById('noteModal'),
+      noteModalTitle: document.getElementById('noteModalTitle'),
+      noteForm: document.getElementById('noteForm'),
+      editNoteId: document.getElementById('editNoteId'),
+      noteTextInput: document.getElementById('noteTextInput'),
+      noteCategorySelect: document.getElementById('noteCategorySelect'),
+      placeSelector: document.getElementById('placeSelector'),
+      noteReminderInput: document.getElementById('noteReminderInput'),
+      btnClearAlarm: document.getElementById('btnClearAlarm'),
+      btnSyncPhoneCalendar: document.getElementById('btnSyncPhoneCalendar'),
+      btnCancelNoteModal: document.getElementById('btnCancelNoteModal'),
+
+      deleteModal: document.getElementById('deleteModal'),
+      btnConfirmDelete: document.getElementById('btnConfirmDelete'),
+      btnCancelDelete: document.getElementById('btnCancelDelete'),
+
+      alarmConfirmModal: document.getElementById('alarmConfirmModal'),
+      alarmConfirmTimeDisplay: document.getElementById('alarmConfirmTimeDisplay'),
+      alarmConfirmNotePreview: document.getElementById('alarmConfirmNotePreview'),
+      alarmConfirmVoiceStatus: document.getElementById('alarmConfirmVoiceStatus'),
+      btnCancelAlarmConfirm: document.getElementById('btnCancelAlarmConfirm'),
+      btnEditAlarmConfirm: document.getElementById('btnEditAlarmConfirm'),
+      btnAcceptAlarmConfirm: document.getElementById('btnAcceptAlarmConfirm'),
+
+      alarmScreen: document.getElementById('alarmScreen'),
+      alarmCategoryBadge: document.getElementById('alarmCategoryBadge'),
+      alarmNoteBody: document.getElementById('alarmNoteBody'),
+      btnAlarmDone: document.getElementById('btnAlarmDone'),
+      btnAlarmSnooze: document.getElementById('btnAlarmSnooze'),
+
+      toastContainer: document.getElementById('toastContainer')
+    };
+
+    let activeAlarmNote = null;
+    let targetDeleteId = null;
+    let pendingAlarmData = null;
+    let confirmRecognition = null;
+
+    /* =========================================================
+       1. DATA & LANGUAGE STATE
+       ========================================================= */
+    function loadNotes() {
+      try {
+        // Migrate from v1 if pro key is empty
+        const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('vnotes_arabic_data_v1');
+        if (stored) {
+          notes = JSON.parse(stored);
+          if (!Array.isArray(notes)) notes = [];
+        } else {
+          notes = [];
+        }
+      } catch (err) {
+        notes = [];
+      }
+      updateUI();
+    }
+
+    function saveNotes(highlightId = null) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      } catch (err) {
+        showToast('تعذر الحفظ!');
+      }
+      updateUI(highlightId);
+    }
+
+    function setSpeechLanguage(newLang) {
+      speechLang = newLang === 'en-US' ? 'en-US' : 'ar-EG';
+      localStorage.setItem(LANG_STORAGE_KEY, speechLang);
+      el.headerLangToggle.textContent = speechLang === 'en-US' ? 'EN | إنجليزي' : 'عربي | AR';
+      el.voiceLangSwitch.querySelectorAll('.voice-lang-opt').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === speechLang);
+      });
+      if (isRecording && recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function normalizeArabic(str) {
+      if (!str) return '';
+      return str
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/[\u064B-\u065F]/g, '')
+        .trim();
+    }
+
+    /* =========================================================
+       2. WEB AUDIO API
+       ========================================================= */
+    let audioCtx = null;
+    let alarmInterval = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playBeepTone(freq = 880, duration = 0.15, type = 'sine') {
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playSaveChime() {
+      playBeepTone(660, 0.09, 'sine');
+      setTimeout(() => playBeepTone(880, 0.14, 'sine'), 90);
+    }
+
+    function startRepeatingAlarmSound() {
+      stopAlarmSound();
+      initAudio();
+      const ringPattern = () => {
+        playBeepTone(880, 0.18, 'triangle');
+        setTimeout(() => playBeepTone(1174, 0.22, 'triangle'), 200);
+      };
+      ringPattern();
+      alarmInterval = setInterval(ringPattern, 1200);
+    }
+
+    function stopAlarmSound() {
+      if (alarmInterval) {
+        clearInterval(alarmInterval);
+        alarmInterval = null;
+      }
+    }
+
+    /* =========================================================
+       3. REMINDER CHECKER & HANDLERS
+       ========================================================= */
+    function requestNotificationPermission() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+      }
+    }
+
+    function checkReminders() {
+      const now = new Date();
+      let dueNoteFound = null;
+      for (const note of notes) {
+        if (note.reminderAt && !note.reminderDone && new Date(note.reminderAt) <= now) {
+          dueNoteFound = note;
+          break;
+        }
+      }
+      if (dueNoteFound && !activeAlarmNote) {
+        triggerAlarm(dueNoteFound);
+      }
+    }
+
+    function openCalendarAlarm(title, dateObj) {
+      if (!dateObj || isNaN(dateObj.getTime())) return;
+      const toCalUTC = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const endObj = new Date(dateObj.getTime() + 15 * 60000);
+      const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('⏰ ' + title)}&dates=${toCalUTC(dateObj)}/${toCalUTC(endObj)}&details=${encodeURIComponent('تنبيه من تطبيق ملاحظاتي / Voice Notes Pro Alarm')}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function triggerAlarm(note) {
+      activeAlarmNote = note;
+      startRepeatingAlarmSound();
+      if ('vibrate' in navigator) {
+        try { navigator.vibrate([500, 200, 500, 200, 800]); } catch (e) {}
+      }
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('⏰ تنبيه / Alarm', {
+            body: note.text,
+            tag: 'alarm-' + note.id,
+            requireInteraction: true,
+            renotify: true,
+            vibrate: [500, 200, 500]
+          });
+        } catch (e) {}
+      }
+      const catObj = CATEGORIES[note.category] || CATEGORIES.gen;
+      el.alarmCategoryBadge.textContent = `${catObj.icon} ${catObj.name}`;
+      el.alarmNoteBody.textContent = note.text;
+      el.alarmScreen.classList.add('active');
+    }
+
+    function dismissAlarm(isDone) {
+      stopAlarmSound();
+      el.alarmScreen.classList.remove('active');
+      if (activeAlarmNote) {
+        if (isDone) {
+          activeAlarmNote.reminderDone = true;
+          showToast('تم إيقاف المنبه');
+        }
+        saveNotes();
+        activeAlarmNote = null;
+      }
+    }
+
+    function snoozeAlarm(minutes = 5) {
+      stopAlarmSound();
+      el.alarmScreen.classList.remove('active');
+      if (activeAlarmNote) {
+        activeAlarmNote.reminderAt = new Date(Date.now() + minutes * 60000).toISOString();
+        activeAlarmNote.reminderDone = false;
+        saveNotes();
+        showToast(`غفوة ${minutes} دقائق / Snoozed 5m`);
+        activeAlarmNote = null;
+      }
+    }
+
+    /* =========================================================
+       4. ACCURATE CONTINUOUS SPEECH RECOGNITION + AGC MIC BOOST
+       ========================================================= */
+    const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isRecording = false;
+    let committedTranscript = '';
+    let utteranceFinal = '';
+    let utteranceInterim = '';
+    let restartTimer = null;
+
+    let micStream = null;
+    let micAnalyser = null;
+    let micMeterRAF = null;
+
+    let searchRecognition = null;
+    let isVoiceSearching = false;
+
+    const STOP_PHRASE_REGEX = /(?:^|\s)(تمام\s*كده|تمام\s*كدا|خلاص\s*كده|خلاص\s*كدا|finished|finish)(?:\s|[.,!؟،]*)$/i;
+    const PRIORITY_STT_REGEX = /(تمام\s*كده|تمام\s*كدا|خلاص\s*كده|finished|منبه|تنبيه|الارم|ألارم|alarm|alert|الساعة|الساعه|فكرني|ذكرني|نبهني|الشغل|البيت|امسح|احذف|delete|remove)/i;
+
+    function containsStopPhrase(text) {
+      return STOP_PHRASE_REGEX.test(text.trim());
+    }
+
+    function stripStopPhrase(text) {
+      return text.replace(/(?:^|\s)(تمام\s*كده|تمام\s*كدا|خلاص\s*كده|خلاص\s*كدا|finished|finish)(?:\s|[.,!؟،]*)$/i, '').trim();
+    }
+
+    function pickBestTranscript(result) {
+      if (!result || result.length === 0) return '';
+      let best = result[0].transcript;
+      if (PRIORITY_STT_REGEX.test(best)) return best;
+      for (let j = 1; j < result.length; j++) {
+        const alt = result[j].transcript;
+        if (PRIORITY_STT_REGEX.test(alt)) return alt;
+      }
+      return best;
+    }
+
+    async function startMicGainBoost() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true
+          }
+        });
+        initAudio();
+        if (!audioCtx || !micStream) return;
+        const source = audioCtx.createMediaStreamSource(micStream);
+        micAnalyser = audioCtx.createAnalyser();
+        micAnalyser.fftSize = 64;
+        source.connect(micAnalyser);
+
+        const dataArr = new Uint8Array(micAnalyser.frequencyBinCount);
+        const bars = el.waveformContainer ? el.waveformContainer.querySelectorAll('.wave-bar') : [];
+        const updateMeter = () => {
+          if (!isRecording || !micAnalyser) return;
+          micAnalyser.getByteFrequencyData(dataArr);
+          let sum = 0;
+          for (let i = 0; i < dataArr.length; i++) sum += dataArr[i];
+          const avg = sum / dataArr.length;
+          if (el.micLevelHint) {
+            if (avg > 14) {
+              el.micLevelHint.textContent = 'الصوت واضح ✓ / Voice clear';
+              el.micLevelHint.style.color = '#34d399';
+            } else {
+              el.micLevelHint.textContent = 'تحدث بصوتك الطبيعي...';
+              el.micLevelHint.style.color = '#94a3b8';
+            }
+          }
+          bars.forEach((bar, idx) => {
+            const v = dataArr[(idx * 3) % dataArr.length] || 0;
+            const scale = Math.max(0.35, Math.min(1.6, 0.35 + (v / 110)));
+            bar.style.transform = `scaleY(${scale.toFixed(2)})`;
+          });
+          micMeterRAF = requestAnimationFrame(updateMeter);
+        };
+        micMeterRAF = requestAnimationFrame(updateMeter);
+      } catch (e) {
+        micStream = null;
+      }
+    }
+
+    function stopMicGainBoost() {
+      if (micMeterRAF) {
+        cancelAnimationFrame(micMeterRAF);
+        micMeterRAF = null;
+      }
+      micAnalyser = null;
+      if (micStream) {
+        try { micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        micStream = null;
+      }
+      if (el.waveformContainer) {
+        el.waveformContainer.querySelectorAll('.wave-bar').forEach(b => b.style.transform = '');
+      }
+      if (el.micLevelHint) {
+        el.micLevelHint.textContent = 'تحدث بصوتك الطبيعي...';
+        el.micLevelHint.style.color = '#94a3b8';
+      }
+    }
+
+    function updateMicStatusBadge(state) {
+      micPermissionState = state;
+      if (state === 'granted') {
+        el.headerMicStatusBtn.className = 'mic-status-header-pill granted';
+        el.headerMicStatusIcon.textContent = '🟢';
+        el.headerMicStatusText.textContent = 'مفعل';
+        el.speechUnsupportedWarning.style.display = 'none';
+      } else if (state === 'denied') {
+        el.headerMicStatusBtn.className = 'mic-status-header-pill denied';
+        el.headerMicStatusIcon.textContent = '🔴';
+        el.headerMicStatusText.textContent = 'محظور';
+        el.speechUnsupportedWarning.style.display = 'flex';
+      } else {
+        el.headerMicStatusBtn.className = 'mic-status-header-pill';
+        el.headerMicStatusIcon.textContent = '🎙️';
+        el.headerMicStatusText.textContent = 'المايك';
+      }
+    }
+
+    async function checkExistingPermission() {
+      if (navigator.permissions && navigator.permissions.query) {
+        try {
+          const res = await navigator.permissions.query({ name: 'microphone' });
+          updateMicStatusBadge(res.state);
+          res.onchange = () => updateMicStatusBadge(res.state);
+        } catch (e) {}
+      }
+    }
+
+    function openPermissionGuideModal() { el.micPermissionModal.classList.add('open'); }
+    function closePermissionGuideModal() { el.micPermissionModal.classList.remove('open'); }
+
+    function createRecognitionInstance() {
+      if (!SpeechRecognitionClass) {
+        el.speechUnsupportedWarning.style.display = 'flex';
+        return null;
+      }
+
+      const rec = new SpeechRecognitionClass();
+      rec.lang = speechLang;
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 3;
+
+      rec.onstart = () => {
+        utteranceFinal = '';
+        utteranceInterim = '';
+        updateMicStatusBadge('granted');
+        el.voiceActiveOverlay.classList.add('open');
+        el.voiceModalStatusLabel.textContent = speechLang === 'en-US' ? 'Listening (EN)...' : 'المايك مفتوح (عربي)...';
+        if (!committedTranscript.trim()) {
+          el.liveTranscribedText.className = 'live-transcript-text empty';
+          el.liveTranscribedText.textContent = speechLang === 'en-US' ? 'Speak normally...' : 'تحدث بصوتك الطبيعي...';
+        }
+      };
+
+      rec.onresult = (event) => {
+        if (!isRecording) return;
+        let finalStr = '';
+        let interimStr = '';
+
+        for (let i = 0; i < event.results.length; ++i) {
+          const transcript = pickBestTranscript(event.results[i]);
+          if (event.results[i].isFinal) {
+            finalStr += transcript + ' ';
+          } else {
+            interimStr += transcript;
+          }
+        }
+
+        utteranceFinal = finalStr.trim();
+        utteranceInterim = interimStr.trim();
+
+        const currentDisplay = [committedTranscript.trim(), utteranceFinal, utteranceInterim]
+          .filter(Boolean)
+          .join(' ')
+          .trim();
+
+        if (currentDisplay) {
+          el.liveTranscribedText.className = 'live-transcript-text';
+          el.liveTranscribedText.textContent = currentDisplay;
+
+          if (containsStopPhrase(currentDisplay)) {
+            committedTranscript = stripStopPhrase(currentDisplay);
+            utteranceFinal = '';
+            utteranceInterim = '';
+            stopAndDistributeVoiceInput();
+          }
+        }
+      };
+
+      rec.onerror = (event) => {
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          closeVoiceModal();
+          updateMicStatusBadge('denied');
+          openPermissionGuideModal();
+        } else if (event.error === 'audio-capture') {
+          if (micStream) {
+            stopMicGainBoost();
+          } else {
+            closeVoiceModal();
+            showToast('لا يوجد مايك متاح');
+          }
+        } else if (event.error === 'network') {
+          closeVoiceModal();
+          showToast('التعرف الصوتي يحتاج إنترنت');
+        }
+      };
+
+      rec.onend = () => {
+        if (!isRecording) return;
+
+        const piece = utteranceFinal || utteranceInterim;
+        if (piece) {
+          committedTranscript = (committedTranscript.trim() + ' ' + piece).trim();
+        }
+        utteranceFinal = '';
+        utteranceInterim = '';
+
+        clearTimeout(restartTimer);
+        restartTimer = setTimeout(() => {
+          if (!isRecording) return;
+          try {
+            recognition = createRecognitionInstance();
+            if (recognition) recognition.start();
+          } catch (e) {
+            setTimeout(() => {
+              if (!isRecording) return;
+              try {
+                recognition = createRecognitionInstance();
+                if (recognition) recognition.start();
+              } catch (e2) {}
+            }, 300);
+          }
+        }, 90);
+      };
+
+      return rec;
+    }
+
+    function startVoiceSession() {
+      initAudio();
+      requestNotificationPermission();
+      stopVoiceSearch();
+
+      if (!window.isSecureContext) {
+        showToast('المايك يحتاج رابط HTTPS');
+        openPermissionGuideModal();
+        return;
+      }
+
+      clearTimeout(restartTimer);
+      committedTranscript = '';
+      utteranceFinal = '';
+      utteranceInterim = '';
+      isRecording = true;
+
+      if (recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+
+      recognition = createRecognitionInstance();
+      if (!recognition) {
+        isRecording = false;
+        showToast('المتصفح لا يدعم الصوت');
+        openManualAddModal();
+        return;
+      }
+
+      startMicGainBoost();
+
+      try {
+        recognition.start();
+      } catch (err) {
+        isRecording = false;
+        stopMicGainBoost();
+        updateMicStatusBadge('denied');
+        openPermissionGuideModal();
+      }
+    }
+
+    function closeVoiceModal() {
+      isRecording = false;
+      clearTimeout(restartTimer);
+      stopMicGainBoost();
+      utteranceFinal = '';
+      utteranceInterim = '';
+      el.voiceActiveOverlay.classList.remove('open');
+      if (recognition) {
+        try { recognition.abort(); } catch (e) {}
+      }
+    }
+
+    function cancelVoiceSession() {
+      closeVoiceModal();
+      showToast('تم الإلغاء / Cancelled');
+    }
+
+    function stopAndDistributeVoiceInput() {
+      isRecording = false;
+      clearTimeout(restartTimer);
+      stopMicGainBoost();
+
+      const piece = utteranceFinal || utteranceInterim;
+      if (piece) {
+        committedTranscript = (committedTranscript.trim() + ' ' + piece).trim();
+      }
+      utteranceFinal = '';
+      utteranceInterim = '';
+
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      el.voiceActiveOverlay.classList.remove('open');
+
+      const fullText = stripStopPhrase(committedTranscript.trim());
+      if (!fullText) {
+        showToast('لم يتم التقاط نص');
+        return;
+      }
+
+      distributeVoiceOrder(fullText);
+    }
+
+    function stopVoiceSearch() {
+      isVoiceSearching = false;
+      el.voiceSearchBtn.classList.remove('listening');
+      if (searchRecognition) {
+        try { searchRecognition.abort(); } catch (e) {}
+        searchRecognition = null;
+      }
+    }
+
+    function startVoiceSearch() {
+      if (isVoiceSearching) {
+        stopVoiceSearch();
+        return;
+      }
+      if (!SpeechRecognitionClass) {
+        showToast('المتصفح لا يدعم البحث الصوتي');
+        return;
+      }
+      if (!window.isSecureContext) {
+        showToast('المايك يحتاج رابط HTTPS');
+        return;
+      }
+
+      const rec = new SpeechRecognitionClass();
+      rec.lang = speechLang;
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      searchRecognition = rec;
+      isVoiceSearching = true;
+      el.voiceSearchBtn.classList.add('listening');
+
+      rec.onresult = (event) => {
+        let query = '';
+        for (let i = 0; i < event.results.length; ++i) {
+          query += event.results[i][0].transcript + ' ';
+        }
+        searchQuery = query.trim();
+        el.searchInput.value = searchQuery;
+        el.clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+        filterAndRenderNotes();
+      };
+
+      rec.onerror = (event) => {
+        stopVoiceSearch();
+        if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+          openPermissionGuideModal();
+        }
+      };
+
+      rec.onend = () => {
+        isVoiceSearching = false;
+        el.voiceSearchBtn.classList.remove('listening');
+        searchRecognition = null;
+      };
+
+      try { rec.start(); } catch (e) { stopVoiceSearch(); }
+    }
+
+    /* =========================================================
+       5. BILINGUAL NLP (AR + EN + MIXED)
+       ========================================================= */
+    const arabicNumberWords = {
+      'واحد': 1, 'واحدة': 1, 'اتنين': 2, 'اثنين': 2, 'تلاتة': 3, 'ثلاثة': 3,
+      'اربعة': 4, 'أربعة': 4, 'خمسة': 5, 'ستة': 6, 'سبعة': 7, 'تمانية': 8,
+      'ثمانية': 8, 'تسعة': 9, 'عشرة': 10, 'حداشر': 11, 'احد عشر': 11,
+      'اتناشر': 12, 'اثنا عشر': 12, 'ربع': 15, 'نص': 30, 'نصف': 30, 'تلت': 20, 'ثلث': 20
+    };
+
+    const englishNumberWords = {
+      'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6,
+      'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12,
+      'fifteen': 15, 'twenty': 20, 'thirty': 30, 'half': 30, 'quarter': 15
+    };
+
+    function parseSpokenNumber(token) {
+      if (!token) return NaN;
+      const num = parseInt(token, 10);
+      if (!isNaN(num)) return num;
+      const lower = token.toLowerCase();
+      return arabicNumberWords[lower] ?? englishNumberWords[lower] ?? NaN;
+    }
+
+    function parseArabicDigits(str) {
+      if (!str) return '';
+      return str.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function extractReminderTime(rawInput) {
+      const input = parseArabicDigits(rawInput.toLowerCase().trim());
+      const now = new Date();
+
+      const hasAlarmTrigger = /(make\s+(an?\s+)?(alert|alarm|reminder)|set\s+(an?\s+)?(alert|alarm|reminder)|remind\s+me|alert\s+me|alarm|alert|اعمل\s*(لي\s*)?(تنبيه|منبه|alarm|alert)|ظبط\s*(لي\s*)?(تنبيه|منبه|alarm|alert)|حط\s*(لي\s*)?(تنبيه|منبه|alarm|alert)|نبهني|فكرني|ذكرني|منبه|تنبيه|الساعة|بعد\s+(\d+|دقيقة|ساعة|ساعتين|نص|نصف|ربع)|(?:in|after)\s+(\d+|an?|a)\s*(min|minute|hour)|at\s+\d+|بكرة|غدا|غداً|tomorrow|يوم\s+\d+)/i.test(input);
+      if (!hasAlarmTrigger) return null;
+
+      // 1. RELATIVE TIME (AR & EN)
+      if (/بعد\s*دقيقة|(?:in|after)\s+a\s+minute/i.test(input)) return new Date(now.getTime() + 60000);
+      const relArMin = input.match(/بعد\s+(\d+|[ء-ي]+)\s*(دقايق|دقيقة|دقائق)/);
+      if (relArMin) {
+        const val = parseSpokenNumber(relArMin[1]) || 5;
+        return new Date(now.getTime() + val * 60000);
+      }
+      const relEnMin = input.match(/(?:in|after)\s+(\d+|[a-z]+)\s*(?:minutes?|mins?)/);
+      if (relEnMin) {
+        const val = parseSpokenNumber(relEnMin[1]) || 5;
+        return new Date(now.getTime() + val * 60000);
+      }
+      const relEnHr = input.match(/(?:in|after)\s+(\d+|[a-z]+)\s*(?:hours?|hrs?)/);
+      if (relEnHr) {
+        const val = parseSpokenNumber(relEnHr[1]) || 1;
+        return new Date(now.getTime() + val * 3600000);
+      }
+      if (/بعد\s*ساعتين/.test(input)) return new Date(now.getTime() + 120 * 60000);
+      if (/بعد\s*ساعة|(?:in|after)\s+an?\s+hour/.test(input)) return new Date(now.getTime() + 60 * 60000);
+      if (/بعد\s*(نص|نصف)\s*ساعة|(?:in|after)\s+half\s+an?\s+hour/.test(input)) return new Date(now.getTime() + 30 * 60000);
+      if (/بعد\s*ربع\s*ساعة|(?:in|after)\s+a\s+quarter\s+hour/.test(input)) return new Date(now.getTime() + 15 * 60000);
+
+      // 2. DATE EXTRACTION (AR & EN)
+      let targetDate = new Date(now);
+      let explicitDateFound = false;
+      let timeInput = input;
+
+      if (/بعد\s*بكرة|day after tomorrow/.test(input)) {
+        targetDate.setDate(targetDate.getDate() + 2);
+        explicitDateFound = true;
+      } else if (/بكرة|غدا|غداً|tomorrow/.test(input)) {
+        targetDate.setDate(targetDate.getDate() + 1);
+        explicitDateFound = true;
+      } else if (/النهاردة|اليوم|today/.test(input)) {
+        explicitDateFound = true;
+      }
+
+      const numDateMatch = input.match(/(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?/);
+      if (numDateMatch) {
+        const day = parseInt(numDateMatch[1], 10);
+        const month = parseInt(numDateMatch[2], 10) - 1;
+        let year = numDateMatch[3] ? parseInt(numDateMatch[3], 10) : now.getFullYear();
+        if (year < 100) year += 2000;
+        if (month >= 0 && month <= 11 && day >= 1 && day <= 31) {
+          targetDate = new Date(year, month, day);
+          explicitDateFound = true;
+          timeInput = timeInput.replace(numDateMatch[0], ' ');
+        }
+      }
+
+      const monthsMap = {
+        'يناير': 0, 'january': 0, 'jan': 0,
+        'فبراير': 1, 'february': 1, 'feb': 1,
+        'مارس': 2, 'march': 2, 'mar': 2,
+        'ابريل': 3, 'أبريل': 3, 'april': 3, 'apr': 3,
+        'مايو': 4, 'may': 4,
+        'يونيو': 5, 'june': 5, 'jun': 5,
+        'يوليو': 6, 'july': 6, 'jul': 6,
+        'اغسطس': 7, 'أغسطس': 7, 'august': 7, 'aug': 7,
+        'سبتمبر': 8, 'september': 8, 'sep': 8, 'sept': 8,
+        'اكتوبر': 9, 'أكتوبر': 9, 'october': 9, 'oct': 9,
+        'نوفمبر': 10, 'november': 10, 'nov': 10,
+        'ديسمبر': 11, 'december': 11, 'dec': 11
+      };
+
+      const monthKeys = Object.keys(monthsMap).join('|');
+      const monthDayRegex1 = new RegExp(`(\\d{1,2})\\s*(?:st|nd|rd|th)?\\s*(?:of\\s+)?(${monthKeys})`, 'i');
+      const monthDayRegex2 = new RegExp(`(${monthKeys})\\s+(\\d{1,2})(?:st|nd|rd|th)?`, 'i');
+      const mMatch1 = timeInput.match(monthDayRegex1);
+      const mMatch2 = timeInput.match(monthDayRegex2);
+
+      if (mMatch1) {
+        const d = parseInt(mMatch1[1], 10);
+        const m = monthsMap[mMatch1[2].toLowerCase()];
+        targetDate = new Date(now.getFullYear(), m, d);
+        if (targetDate < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+          targetDate.setFullYear(now.getFullYear() + 1);
+        }
+        explicitDateFound = true;
+        timeInput = timeInput.replace(mMatch1[0], ' ');
+      } else if (mMatch2) {
+        const m = monthsMap[mMatch2[1].toLowerCase()];
+        const d = parseInt(mMatch2[2], 10);
+        targetDate = new Date(now.getFullYear(), m, d);
+        if (targetDate < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+          targetDate.setFullYear(now.getFullYear() + 1);
+        }
+        explicitDateFound = true;
+        timeInput = timeInput.replace(mMatch2[0], ' ');
+      }
+
+      if (!explicitDateFound) {
+        const dayOnlyMatch = timeInput.match(/(?:يوم|تاريخ|day|on the)\s+(\d{1,2})(?:st|nd|rd|th)?/);
+        if (dayOnlyMatch) {
+          const d = parseInt(dayOnlyMatch[1], 10);
+          if (d >= 1 && d <= 31) {
+            targetDate = new Date(now.getFullYear(), now.getMonth(), d);
+            if (d < now.getDate()) targetDate.setMonth(targetDate.getMonth() + 1);
+            explicitDateFound = true;
+            timeInput = timeInput.replace(dayOnlyMatch[0], ' ');
+          }
+        }
+      }
+
+      const weekdays = [
+        { idx: 0, keys: ['الاحد', 'الأحد', 'حد', 'sunday'] },
+        { idx: 1, keys: ['الاثنين', 'الاتنين', 'monday'] },
+        { idx: 2, keys: ['الثلاثاء', 'التلات', 'tuesday'] },
+        { idx: 3, keys: ['الاربعاء', 'الأربعاء', 'الاربع', 'wednesday'] },
+        { idx: 4, keys: ['الخميس', 'thursday'] },
+        { idx: 5, keys: ['الجمعة', 'الجمعه', 'friday'] },
+        { idx: 6, keys: ['السبت', 'saturday'] }
+      ];
+      if (!explicitDateFound) {
+        for (const wd of weekdays) {
+          if (wd.keys.some(k => new RegExp(`(^|\\s)${k}(\\s|$)`, 'i').test(timeInput))) {
+            const diff = (wd.idx - now.getDay() + 7) % 7 || 7;
+            targetDate.setDate(now.getDate() + diff);
+            explicitDateFound = true;
+            break;
+          }
+        }
+      }
+
+      // 3. HOUR & MINUTE EXTRACTION (AR & EN + MIXED)
+      let hour = null;
+      let minute = 0;
+
+      const hhmmMatch = timeInput.match(/(\d{1,2}):(\d{2})\s*(am|pm|ص|م)?/i);
+      if (hhmmMatch) {
+        hour = parseInt(hhmmMatch[1], 10);
+        minute = parseInt(hhmmMatch[2], 10);
+        const meridiem = (hhmmMatch[3] || '').toLowerCase();
+        if (meridiem === 'pm' || meridiem === 'م') {
+          if (hour < 12) hour += 12;
+        } else if (meridiem === 'am' || meridiem === 'ص') {
+          if (hour === 12) hour = 0;
+        }
+      } else {
+        const arHourMatch = timeInput.match(/الساعة\s*(\d{1,2}|[ء-ي]+)(?:\s*(ونص|ونصف|وربع|وتلت|وثلث|الا ربع|إلا ربع|الا تلت|إلا تلت|و\s*\d+\s*دقيقة))?/) ||
+                            timeInput.match(/(?:منبه|تنبيه|فكرني|ذكرني|نبهني|alarm|alert|remind(?:er)?)\s*(?:بكرة|غدا|غداً|النهاردة|اليوم|today|tomorrow|for|on|at)?\s*(\d{1,2}|[ء-ي]+)(?:\s*(ونص|ونصف|وربع|وتلت|وثلث|الا ربع|إلا ربع))?/i);
+        const enHourMatch = timeInput.match(/(?:at|hour)\s*(\d{1,2}|[a-z]+)\s*(am|pm|o'clock)?/i) ||
+                            timeInput.match(/(\d{1,2})\s*(am|pm|o'clock)/i) ||
+                            timeInput.match(/(?:alarm|alert|remind(?:er)?)\s*(?:for|on|at|today|tomorrow)?\s*(\d{1,2}|[a-z]+)\s*(am|pm|o'clock)?/i);
+
+        if (arHourMatch) {
+          const parsedH = parseSpokenNumber(arHourMatch[1]);
+          if (!isNaN(parsedH) && parsedH >= 0 && parsedH <= 23) {
+            hour = parsedH;
+            const frac = (arHourMatch[2] || '').trim();
+            if (frac === 'ونص' || frac === 'ونصف') minute = 30;
+            else if (frac === 'وربع') minute = 15;
+            else if (frac === 'وتلت' || frac === 'وثلث') minute = 20;
+            else if (frac === 'الا ربع' || frac === 'إلا ربع') { hour -= 1; minute = 45; }
+            else if (frac === 'الا تلت' || frac === 'إلا تلت') { hour -= 1; minute = 40; }
+            else if (frac.startsWith('و')) {
+              const minDigits = frac.match(/\d+/);
+              if (minDigits) minute = parseInt(minDigits[0], 10);
+            }
+          }
+        }
+        if (hour === null && enHourMatch) {
+          const parsedH = parseSpokenNumber(enHourMatch[1]);
+          if (!isNaN(parsedH) && parsedH >= 0 && parsedH <= 23) {
+            hour = parsedH;
+            const meridiem = (enHourMatch[2] || '').toLowerCase();
+            if (meridiem === 'pm' && hour < 12) hour += 12;
+            if (meridiem === 'am' && hour === 12) hour = 0;
+          }
+        }
+        if (hour === null) {
+          const bareNumMatch = timeInput.match(/\b(\d{1,2})\b(?:\s*(ونص|ونصف|وربع|وتلت|وثلث|الا ربع|إلا ربع))?/);
+          if (bareNumMatch) {
+            const parsedH = parseInt(bareNumMatch[1], 10);
+            if (!isNaN(parsedH) && parsedH >= 0 && parsedH <= 23) {
+              hour = parsedH;
+              const frac = (bareNumMatch[2] || '').trim();
+              if (frac === 'ونص' || frac === 'ونصف') minute = 30;
+              else if (frac === 'وربع') minute = 15;
+              else if (frac === 'وتلت' || frac === 'وثلث') minute = 20;
+              else if (frac === 'الا ربع' || frac === 'إلا ربع') { hour -= 1; minute = 45; }
+            }
+          }
+        }
+      }
+
+      if (hour !== null && !isNaN(hour)) {
+        const isPM = /(ضهر|الضهر|ظهر|الظهر|عصر|العصر|المغرب|بالليل|مساء|مساءً|م(\s|$)|pm|evening|night|noon)/i.test(timeInput);
+        const isAM = /(صبح|الصبح|صباحا|صباحاً|ص(\s|$)|am|morning)/i.test(timeInput);
+        if (isPM && hour < 12) hour += 12;
+        if (isAM && hour === 12) hour = 0;
+
+        targetDate.setHours(hour, minute, 0, 0);
+        if (!explicitDateFound && targetDate <= now) {
+          targetDate.setDate(targetDate.getDate() + 1);
+        }
+        return targetDate;
+      }
+
+      if (explicitDateFound) {
+        targetDate.setHours(9, 0, 0, 0);
+        return targetDate;
+      }
+
+      return null;
+    }
+
+    function detectCategoryAutomatically(text) {
+      const lower = text.toLowerCase();
+
+      if (/(في|ل|قسم|مكان)\s*(الشغل|العمل|شغل)|للشغل|للعمل|\b(in|for|to|at)\s+work\b|\bwork\s+(place|section|folder)\b/i.test(lower)) {
+        return 'work';
+      }
+      if (/(في|ل|قسم|مكان)\s*(البيت|المنزل|بيت)|للبيت|للمنزل|\b(in|for|to|at)\s+(home|house)\b|\bhome\s+(place|section|folder)\b/i.test(lower)) {
+        return 'home';
+      }
+      if (/(في|ل|قسم|مكان)\s*(العام|عام)|للعام|\b(in|for|to)\s+general\b|\bgeneral\s+(place|section|folder)\b/i.test(lower)) {
+        return 'gen';
+      }
+
+      const workKeywords = [
+        'شغل', 'عمل', 'وظيفة', 'دوام', 'اجتماع', 'مدير', 'عميل', 'مشروع', 'شركة', 'مكتب', 'ايميل', 'تقرير', 'تسليم',
+        'work', 'meeting', 'manager', 'boss', 'client', 'project', 'office', 'email', 'report', 'deadline', 'task'
+      ];
+      const homeKeywords = [
+        'بيت', 'منزل', 'شراء', 'اشتري', 'أشتري', 'بقالة', 'سوبرماركت', 'صيدلية', 'دوا', 'دواء', 'تصليح', 'أكل', 'غدا', 'عشا', 'عيلة', 'ماما', 'بابا',
+        'home', 'house', 'buy', 'groceries', 'market', 'pharmacy', 'medicine', 'dinner', 'lunch', 'family', 'kitchen'
+      ];
+
+      if (workKeywords.some(w => new RegExp(`(^|\\s)${w}(\\s|$)`, 'i').test(lower))) return 'work';
+      if (homeKeywords.some(w => new RegExp(`(^|\\s)${w}(\\s|$)`, 'i').test(lower))) return 'home';
+
+      return 'gen';
+    }
+
+    function cleanNoteSpokenText(raw) {
+      let cleaned = raw
+        .replace(/^(سجل\s*(لي)?|اكتب\s*(لي)?|ضيف\s*(لي)?|حط\s*(لي)?|اعمل\s*(لي\s*)?(تنبيه|منبه|alarm|alert|reminder)|ظبط\s*(لي\s*)?(تنبيه|منبه|alarm|alert)|فكرني|ذكرني|نبهني|منبه|تنبيه|نوت|ملاحظة)\s*/i, '')
+        .replace(/^(make\s+(an?\s+)?(alert|alarm|reminder)|set\s+(an?\s+)?(alert|alarm|reminder)|remind\s+me\s*(to)?|alert\s+me\s*(to)?|put\s+(this\s+)?|add\s+(note\s+)?)\s*/i, '')
+        .replace(/(في|ل|قسم|مكان)\s*(الشغل|البيت|العام|عام|العمل|المنزل)\s*/gi, '')
+        .replace(/(للشغل|للبيت|للعام|للعمل|للمنزل)\s*/gi, '')
+        .replace(/\b(in|for|to|at)\s+(work|home|house|general)\b\s*/gi, '')
+        .replace(/\b(work|home|general)\s+(place|section)\b\s*/gi, '')
+        .replace(/بعد\s+(\d+|[ء-ي]+)\s*(دقايق|دقيقة|دقائق|ساعة|ساعتين)/gi, '')
+        .replace(/(in|after)\s+(\d+|[a-z]+)\s*(minutes?|mins?|hours?|hrs?)/gi, '')
+        .replace(/الساعة\s*(\d{1,2}|[ء-ي]+)(\s*(ونص|ونصف|وربع|وتلت|وثلث|الا ربع|إلا ربع))?/gi, '')
+        .replace(/\b(at|hour)\s*\d{1,2}(:\d{2})?\s*(am|pm|o'clock)?\b/gi, '')
+        .replace(/\b\d{1,2}(:\d{2})?\s*(am|pm|o'clock)\b/gi, '')
+        .replace(/\b\d{1,2}[\/\-]\d{1,2}(?:[\/\-]\d{2,4})?\b/g, '')
+        .replace(/(الصبح|العصر|المغرب|بالليل|صباحاً|مساءً|النهاردة|بكرة|غدا|غداً|today|tomorrow)/gi, '')
+        .replace(/^\d{1,2}\s+(?=\S)/, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      cleaned = cleaned.replace(/^(إن|ان|إني|اني|to|that|for)\s+/i, '').trim();
+      return cleaned || '⏰ منبه / Alarm';
+    }
+
+    function distributeVoiceOrder(transcript) {
+      const lower = transcript.toLowerCase();
+
+      if (/(اعرض|طلع|وريني|افتح|show|open)\s+.*(شغل|عمل|work)/.test(lower)) {
+        setFilterCategory('work');
+        showToast('💼 الشغل / Work');
+        return;
+      }
+      if (/(اعرض|طلع|وريني|افتح|show|open)\s+.*(بيت|منزل|home)/.test(lower)) {
+        setFilterCategory('home');
+        showToast('🏡 البيت / Home');
+        return;
+      }
+      if (/(اعرض|طلع|وريني|افتح|show|open)\s+.*(عام|general)/.test(lower)) {
+        setFilterCategory('gen');
+        showToast('📝 عام / General');
+        return;
+      }
+      if (/(اعرض|وريني|افتح|show|open)\s+.*(الكل|كل|all)/.test(lower)) {
+        setFilterCategory('all');
+        showToast('الكل / All');
+        return;
+      }
+
+      if (/^(امسح|احذف|شيل|delete|remove|clear)\b/i.test(lower)) {
+        if (notes.length === 0) {
+          showToast('لا توجد ملاحظات / No notes');
+          return;
+        }
+
+        if (/(امسح|احذف|شيل)\s*(كل|جميع|الكل)\s*(النوت|النوتات|الملاحظات)?\s*$|^(delete|remove|clear)\s+all(\s+notes)?\s*$/i.test(lower)) {
+          lastDeletedBatch = [...notes];
+          lastDeletedNote = null;
+          notes = [];
+          saveNotes();
+          showToast('تم حذف كل الملاحظات / All deleted', true);
+          return;
+        }
+
+        let targetCat = null;
+        if (/(ملاحظات|نوتات|نوت|كل)?\s*(الشغل|العمل)|\bwork\b/i.test(lower) && !/(عن|بتاع|that|about|containing)/.test(lower)) {
+          targetCat = 'work';
+        } else if (/(ملاحظات|نوتات|نوت|كل)?\s*(البيت|المنزل)|\bhome\b/i.test(lower) && !/(عن|بتاع|that|about|containing)/.test(lower)) {
+          targetCat = 'home';
+        } else if (/(ملاحظات|نوتات|نوت|كل)?\s*(العام|عام)|\bgeneral\b/i.test(lower) && !/(عن|بتاع|that|about|containing)/.test(lower)) {
+          targetCat = 'gen';
+        }
+
+        if (targetCat && /(كل|جميع|ملاحظات|نوتات|\ball\b|\bnotes\b)/i.test(lower)) {
+          const toDelete = notes.filter(n => n.category === targetCat);
+          if (toDelete.length === 0) {
+            showToast('لا توجد ملاحظات في هذا القسم');
+            return;
+          }
+          lastDeletedBatch = [...notes];
+          lastDeletedNote = null;
+          notes = notes.filter(n => n.category !== targetCat);
+          saveNotes();
+          showToast(`تم حذف ${toDelete.length} ملاحظة من ${CATEGORIES[targetCat].name}`, true);
+          return;
+        }
+
+        const lastNMatch = lower.match(/(?:امسح|احذف|شيل)\s*(?:اخر|آخر)\s*(\d+|[ء-ي]+)?\s*(?:نوت|نوتات|ملاحظة|ملاحظات)|(?:delete|remove)\s+(?:the\s+)?last\s+(\d+|[a-z]+)?\s*notes?/i);
+        if (lastNMatch) {
+          const rawN = lastNMatch[1] || lastNMatch[2];
+          let count = rawN ? parseSpokenNumber(rawN) : 1;
+          if (isNaN(count) || count < 1) count = 1;
+          lastDeletedBatch = [...notes];
+          lastDeletedNote = null;
+          const removed = notes.splice(0, count);
+          saveNotes();
+          showToast(`تم حذف ${removed.length} ملاحظة / Deleted ${removed.length}`, true);
+          return;
+        }
+
+        const kwMatch = transcript.match(/^(?:امسح|احذف|شيل|delete|remove|clear)\s+(?:the\s+)?(?:الملاحظة|الملاحظات|النوت|النوتات|ملاحظة|نوت|notes?|note)?\s*(?:بتاع|بتاعة|عن|اللي\s*فيها|اللي\s*بتقول|about|with|containing|that\s+says|named)?\s*(.+)$/i);
+        const rawKw = kwMatch ? kwMatch[1].trim() : '';
+        const normKw = normalizeArabic(rawKw).replace(/^ال/, '');
+        if (normKw) {
+          const matched = notes.filter(n => normalizeArabic(n.text).includes(normKw));
+          if (matched.length === 0) {
+            showToast('لم يتم العثور على ملاحظات مطابقة');
+            return;
+          }
+          lastDeletedBatch = [...notes];
+          lastDeletedNote = null;
+          notes = notes.filter(n => !normalizeArabic(n.text).includes(normKw));
+          saveNotes();
+          showToast(`تم حذف ${matched.length} ملاحظة / Deleted ${matched.length}`, true);
+          return;
+        }
+      }
+
+      const detectedCategory = detectCategoryAutomatically(transcript);
+      const reminderTime = extractReminderTime(transcript);
+      const cleanedText = cleanNoteSpokenText(transcript);
+
+      if (reminderTime) {
+        promptVoiceAlarmConfirmation({
+          text: cleanedText,
+          category: detectedCategory,
+          reminderTime
+        });
+        return;
+      }
+
+      commitNewNote({
+        text: cleanedText,
+        category: detectedCategory,
+        reminderTime: null
+      });
+    }
+
+    function commitNewNote({ text, category, reminderTime }) {
+      const newNote = {
+        id: 'note_' + Date.now(),
+        text,
+        category,
+        createdAt: new Date().toISOString(),
+        reminderAt: reminderTime ? reminderTime.toISOString() : null,
+        reminderDone: false
+      };
+
+      notes.unshift(newNote);
+      playSaveChime();
+
+      if (activeCategory !== 'all' && activeCategory !== category) {
+        setFilterCategory(category);
+      } else {
+        saveNotes(newNote.id);
+      }
+
+      const catObj = CATEGORIES[category];
+      let toastMsg = `✓ ${catObj.icon} ${catObj.name}`;
+      if (reminderTime) {
+        toastMsg += ` | ⏰ ${dateFormatter.format(reminderTime)}`;
+        showToast(toastMsg, false, {
+          label: '📅 منبه الهاتف',
+          onClick: () => openCalendarAlarm(text, reminderTime)
+        });
+      } else {
+        showToast(toastMsg);
+      }
+    }
+
+    function stopConfirmVoice() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      if (confirmRecognition) {
+        try { confirmRecognition.abort(); } catch (e) {}
+        confirmRecognition = null;
+      }
+    }
+
+    function promptVoiceAlarmConfirmation(data) {
+      stopConfirmVoice();
+      pendingAlarmData = data;
+      const formattedTime = dateFormatter.format(data.reminderTime);
+      el.alarmConfirmTimeDisplay.textContent = `⏰ ${formattedTime}`;
+      el.alarmConfirmNotePreview.textContent = data.text;
+      el.alarmConfirmVoiceStatus.textContent = speechLang === 'en-US'
+        ? '🔊 Confirming time... Say "Yes" or "Confirm"'
+        : '🔊 جاري نطق الموعد... قل «نعم» أو «تأكيد» للحفظ';
+      el.alarmConfirmModal.classList.add('open');
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const timeSpeak = data.reminderTime.toLocaleTimeString(
+            speechLang === 'en-US' ? 'en-US' : 'ar-EG',
+            { hour: 'numeric', minute: '2-digit' }
+          );
+          const promptText = speechLang === 'en-US'
+            ? `Confirm alarm for ${timeSpeak}? Say yes or confirm to save.`
+            : `هل تريد ضبط المنبه الساعة ${timeSpeak}؟ قل نعم أو تأكيد للحفظ`;
+          const utter = new SpeechSynthesisUtterance(promptText);
+          utter.lang = speechLang;
+          utter.rate = 0.98;
+          utter.onend = () => {
+            if (pendingAlarmData) listenForAlarmConfirmation();
+          };
+          utter.onerror = () => {
+            if (pendingAlarmData) listenForAlarmConfirmation();
+          };
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (e) {}
+      }
+      listenForAlarmConfirmation();
+    }
+
+    function listenForAlarmConfirmation() {
+      if (!pendingAlarmData || !SpeechRecognitionClass) return;
+      if (el.alarmConfirmVoiceStatus) {
+        el.alarmConfirmVoiceStatus.textContent = speechLang === 'en-US'
+          ? '🎙️ Listening... Say "Yes / Confirm" or "Cancel"'
+          : '🎙️ المايك يسمعك... قل «نعم» أو «تأكيد» أو «إلغاء»';
+      }
+
+      const rec = new SpeechRecognitionClass();
+      rec.lang = speechLang;
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.maxAlternatives = 3;
+      confirmRecognition = rec;
+
+      rec.onresult = (event) => {
+        if (!pendingAlarmData) return;
+        let spoken = '';
+        for (let i = 0; i < event.results.length; ++i) {
+          spoken += event.results[i][0].transcript + ' ';
+        }
+        const norm = normalizeArabic(spoken);
+        if (/(نعم|ايوه|أيوه|اه|آه|تمام|تاكيد|تأكيد|موافق|اوك|احفظ|حفظ|\byes\b|\byeah\b|\bconfirm\b|\bok\b|\bsave\b|\baccept\b)/i.test(norm)) {
+          acceptPendingAlarm();
+        } else if (/(لا|لأ|الغاء|إلغاء|الغي|ألغي|بلاش|\bno\b|\bcancel\b|\bstop\b)/i.test(norm)) {
+          cancelPendingAlarm();
+        }
+      };
+
+      rec.onerror = () => {
+        if (el.alarmConfirmVoiceStatus && pendingAlarmData) {
+          el.alarmConfirmVoiceStatus.textContent = 'اضغط «تأكيد» أو «إلغاء» / Tap Confirm or Cancel';
+        }
+      };
+
+      rec.onend = () => {
+        confirmRecognition = null;
+      };
+
+      try { rec.start(); } catch (e) {}
+    }
+
+    function acceptPendingAlarm() {
+      const data = pendingAlarmData;
+      pendingAlarmData = null;
+      stopConfirmVoice();
+      el.alarmConfirmModal.classList.remove('open');
+      if (data) commitNewNote(data);
+    }
+
+    function cancelPendingAlarm() {
+      pendingAlarmData = null;
+      stopConfirmVoice();
+      el.alarmConfirmModal.classList.remove('open');
+      showToast('تم إلغاء المنبه / Alarm cancelled');
+    }
+
+    function editPendingAlarm() {
+      const data = pendingAlarmData;
+      pendingAlarmData = null;
+      stopConfirmVoice();
+      el.alarmConfirmModal.classList.remove('open');
+      if (!data) return;
+      el.noteModalTitle.textContent = '✏️ تعديل الموعد / Edit Alarm';
+      el.editNoteId.value = '';
+      el.noteTextInput.value = data.text;
+      setModalPlace(data.category || 'gen');
+      const d = data.reminderTime;
+      const pad = num => String(num).padStart(2, '0');
+      el.noteReminderInput.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      el.noteModal.classList.add('open');
+    }
+
+    /* =========================================================
+       6. UI RENDERING & FILTERING
+       ========================================================= */
+    function updateUI(highlightId = null) {
+      updateCounters();
+      renderUpcomingRemindersStrip();
+      filterAndRenderNotes(highlightId);
+    }
+
+    function updateCounters() {
+      const counts = { all: notes.length, work: 0, home: 0, gen: 0 };
+      let upcoming = 0;
+      const now = new Date();
+
+      notes.forEach(n => {
+        if (counts[n.category] !== undefined) counts[n.category]++;
+        if (n.reminderAt && !n.reminderDone && new Date(n.reminderAt) >= now) upcoming++;
+      });
+
+      el.countAll.textContent = counts.all;
+      el.countWork.textContent = counts.work;
+      el.countHome.textContent = counts.home;
+      el.countGen.textContent = counts.gen;
+      el.upcomingRemindersCount.textContent = upcoming;
+    }
+
+    function setFilterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-cat') === cat);
+      });
+      filterAndRenderNotes();
+    }
+
+    function filterAndRenderNotes(highlightId = null) {
+      let filtered = [...notes];
+      if (activeCategory !== 'all') {
+        filtered = filtered.filter(n => n.category === activeCategory);
+      }
+      if (searchQuery.trim()) {
+        const q = normalizeArabic(searchQuery);
+        filtered = filtered.filter(n =>
+          normalizeArabic(n.text).includes(q) ||
+          (CATEGORIES[n.category] && normalizeArabic(CATEGORIES[n.category].name).includes(q))
+        );
+      }
+      renderNotesList(filtered, highlightId);
+    }
+
+    function renderUpcomingRemindersStrip() {
+      const now = new Date();
+      const reminders = notes
+        .filter(n => n.reminderAt)
+        .sort((a, b) => new Date(a.reminderAt) - new Date(b.reminderAt))
+        .slice(0, 4);
+
+      if (reminders.length === 0) {
+        el.remindersSection.style.display = 'none';
+        return;
+      }
+
+      const hasDone = reminders.some(r => r.reminderDone);
+      el.btnClearDoneAlarms.style.display = hasDone ? 'inline-flex' : 'none';
+      el.remindersSection.style.display = 'block';
+      el.remindersList.innerHTML = reminders.map(r => {
+        const rDate = new Date(r.reminderAt);
+        const isOverdue = rDate < now && !r.reminderDone;
+        const isDone = r.reminderDone;
+        let statusClass = isDone ? 'done' : (isOverdue ? 'overdue' : '');
+        let statusLabel = isDone ? 'تم ✓' : dateFormatter.format(rDate);
+
+        return `
+          <div class="reminder-pill ${statusClass}" onclick="openEditNoteModal('${r.id}')">
+            <span class="reminder-pill-content">${escapeHTML(r.text)}</span>
+            <span class="reminder-pill-time">${statusLabel}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderNotesList(list, highlightId = null) {
+      if (list.length === 0) {
+        el.notesContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🎙️</div>
+            <div class="empty-title">لا توجد ملاحظات / No notes yet</div>
+          </div>
+        `;
+        return;
+      }
+
+      const now = new Date();
+      el.notesContainer.innerHTML = list.map(note => {
+        const cat = CATEGORIES[note.category] || CATEGORIES.gen;
+        const createdStr = dateFormatter.format(new Date(note.createdAt));
+
+        let reminderHTML = '';
+        if (note.reminderAt) {
+          const rDate = new Date(note.reminderAt);
+          const isOverdue = rDate < now && !note.reminderDone;
+          const isDone = note.reminderDone;
+          const badgeClass = isDone ? 'done' : (isOverdue ? 'overdue' : '');
+          const badgeText = isDone ? '✓ تم التنبيه' : `⏰ ${dateFormatter.format(rDate)}`;
+          reminderHTML = `<div class="note-reminder-tag ${badgeClass}" onclick="openEditNoteModal('${note.id}')">${badgeText}</div>`;
+        }
+
+        return `
+          <article class="note-card ${note.id === highlightId ? 'just-added' : ''}" data-id="${note.id}" data-cat="${note.category || 'gen'}">
+            <div class="note-top">
+              <span class="cat-badge ${cat.colorClass}">${cat.icon} ${cat.name}</span>
+              <span class="note-time-created">${createdStr}</span>
+            </div>
+            <div class="note-text">${escapeHTML(note.text)}</div>
+            ${reminderHTML}
+            <div class="note-footer">
+              <button class="btn-icon" onclick="openEditNoteModal('${note.id}')" title="تعديل / Edit">✏️</button>
+              <button class="btn-icon btn-delete" onclick="confirmDeleteNote('${note.id}')" title="حذف / Delete">🗑️</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================
+       7. MANUAL ADD & EDIT MODAL
+       ========================================================= */
+    function setModalPlace(place) {
+      el.noteCategorySelect.value = place;
+      el.placeSelector.querySelectorAll('.place-pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.place === place);
+      });
+    }
+
+    function openManualAddModal() {
+      el.noteModalTitle.textContent = '📝 ملاحظة جديدة / New Note';
+      el.editNoteId.value = '';
+      el.noteTextInput.value = '';
+      setModalPlace(activeCategory !== 'all' ? activeCategory : 'gen');
+      el.noteReminderInput.value = '';
+      el.noteModal.classList.add('open');
+      setTimeout(() => el.noteTextInput.focus(), 120);
+    }
+
+    window.openEditNoteModal = function(id) {
+      const note = notes.find(n => n.id === id);
+      if (!note) return;
+
+      el.noteModalTitle.textContent = '✏️ تعديل الملاحظة / Edit Note';
+      el.editNoteId.value = note.id;
+      el.noteTextInput.value = note.text;
+      setModalPlace(note.category || 'gen');
+
+      if (note.reminderAt) {
+        const d = new Date(note.reminderAt);
+        const pad = num => String(num).padStart(2, '0');
+        el.noteReminderInput.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      } else {
+        el.noteReminderInput.value = '';
+      }
+      el.noteModal.classList.add('open');
+    };
+
+    function handleNoteFormSubmit(e) {
+      e.preventDefault();
+      const text = el.noteTextInput.value.trim();
+      if (!text) return;
+
+      const id = el.editNoteId.value;
+      const category = el.noteCategorySelect.value;
+      const reminderVal = el.noteReminderInput.value;
+      const reminderAt = reminderVal ? new Date(reminderVal).toISOString() : null;
+
+      if (reminderAt) requestNotificationPermission();
+
+      if (id) {
+        const note = notes.find(n => n.id === id);
+        if (note) {
+          note.text = text;
+          note.category = category;
+          note.reminderAt = reminderAt;
+          note.reminderDone = false;
+        }
+        showToast('تم التحديث / Updated');
+        saveNotes(id);
+      } else {
+        const newNote = {
+          id: 'note_' + Date.now(),
+          text,
+          category,
+          createdAt: new Date().toISOString(),
+          reminderAt,
+          reminderDone: false
+        };
+        notes.unshift(newNote);
+        showToast('تم الحفظ / Saved');
+        saveNotes(newNote.id);
+      }
+      el.noteModal.classList.remove('open');
+    }
+
+    /* =========================================================
+       8. DELETE & UNDO
+       ========================================================= */
+    window.confirmDeleteNote = function(id) {
+      targetDeleteId = id;
+      el.deleteModal.classList.add('open');
+    };
+
+    function executeDeleteNote() {
+      if (!targetDeleteId) return;
+      const index = notes.findIndex(n => n.id === targetDeleteId);
+      if (index !== -1) {
+        lastDeletedNote = { note: notes[index], index };
+        lastDeletedBatch = null;
+        notes.splice(index, 1);
+        saveNotes();
+        showToast('تم الحذف / Deleted', true);
+      }
+      targetDeleteId = null;
+      el.deleteModal.classList.remove('open');
+    }
+
+    function undoDelete() {
+      if (lastDeletedBatch) {
+        notes = [...lastDeletedBatch];
+        lastDeletedBatch = null;
+        saveNotes();
+        return;
+      }
+      if (!lastDeletedNote) return;
+      notes.splice(lastDeletedNote.index, 0, lastDeletedNote.note);
+      saveNotes(lastDeletedNote.note.id);
+      lastDeletedNote = null;
+    }
+
+    /* =========================================================
+       9. TOASTS & EVENTS
+       ========================================================= */
+    function showToast(msg, canUndo = false, actionBtn = null) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<span>${escapeHTML(msg)}</span>`;
+
+      if (actionBtn && actionBtn.label && typeof actionBtn.onClick === 'function') {
+        const btn = document.createElement('button');
+        btn.className = 'toast-undo';
+        btn.textContent = actionBtn.label;
+        btn.onclick = () => { actionBtn.onClick(); toast.remove(); };
+        toast.appendChild(btn);
+      } else if (canUndo && (lastDeletedNote || lastDeletedBatch)) {
+        const undoBtn = document.createElement('button');
+        undoBtn.className = 'toast-undo';
+        undoBtn.textContent = 'تراجع / Undo';
+        undoBtn.onclick = () => { undoDelete(); toast.remove(); };
+        toast.appendChild(undoBtn);
+      }
+
+      el.toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, actionBtn ? 6500 : 4000);
+    }
+
+    function setupEventListeners() {
+      el.voiceMicBtn.addEventListener('click', startVoiceSession);
+      el.headerMicStatusBtn.addEventListener('click', startVoiceSession);
+      el.micStatusText.addEventListener('click', () => {
+        micPermissionState === 'denied' ? openPermissionGuideModal() : startVoiceSession();
+      });
+
+      el.headerLangToggle.addEventListener('click', () => {
+        setSpeechLanguage(speechLang === 'ar-EG' ? 'en-US' : 'ar-EG');
+      });
+
+      el.voiceLangSwitch.addEventListener('click', (e) => {
+        const btn = e.target.closest('.voice-lang-opt');
+        if (btn) setSpeechLanguage(btn.dataset.lang);
+      });
+
+      el.btnOpenPermissionGuideBanner.addEventListener('click', openPermissionGuideModal);
+      el.btnClosePermissionModal.addEventListener('click', closePermissionGuideModal);
+      el.btnRetryPermission.addEventListener('click', () => {
+        closePermissionGuideModal();
+        startVoiceSession();
+      });
+
+      el.btnFinishSpeech.addEventListener('click', stopAndDistributeVoiceInput);
+      el.btnCancelSpeech.addEventListener('click', cancelVoiceSession);
+
+      el.searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        el.clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+        filterAndRenderNotes();
+      });
+      el.clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        el.searchInput.value = '';
+        el.clearSearchBtn.style.display = 'none';
+        filterAndRenderNotes();
+      });
+      el.voiceSearchBtn.addEventListener('click', startVoiceSearch);
+
+      el.categoryTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.cat-tab');
+        if (tab) setFilterCategory(tab.getAttribute('data-cat'));
+      });
+
+      el.btnClearDoneAlarms.addEventListener('click', () => {
+        notes.forEach(n => {
+          if (n.reminderDone) {
+            n.reminderAt = null;
+            n.reminderDone = false;
+          }
+        });
+        saveNotes();
+        showToast('تم مسح التنبيهات المنتهية');
+      });
+
+      el.placeSelector.addEventListener('click', (e) => {
+        const btn = e.target.closest('.place-pill-btn');
+        if (btn) setModalPlace(btn.dataset.place);
+      });
+
+      el.btnClearAlarm.addEventListener('click', () => {
+        el.noteReminderInput.value = '';
+      });
+
+      el.btnSyncPhoneCalendar.addEventListener('click', () => {
+        const val = el.noteReminderInput.value;
+        if (!val) {
+          showToast('اختر وقت المنبه أولاً / Pick alarm time first');
+          return;
+        }
+        const title = el.noteTextInput.value.trim() || 'منبه ملاحظاتي';
+        openCalendarAlarm(title, new Date(val));
+      });
+
+      el.btnOpenManualAdd.addEventListener('click', openManualAddModal);
+      el.btnCancelNoteModal.addEventListener('click', () => el.noteModal.classList.remove('open'));
+      el.noteForm.addEventListener('submit', handleNoteFormSubmit);
+
+      el.btnAcceptAlarmConfirm.addEventListener('click', acceptPendingAlarm);
+      el.btnCancelAlarmConfirm.addEventListener('click', cancelPendingAlarm);
+      el.btnEditAlarmConfirm.addEventListener('click', editPendingAlarm);
+
+      el.btnConfirmDelete.addEventListener('click', executeDeleteNote);
+      el.btnCancelDelete.addEventListener('click', () => el.deleteModal.classList.remove('open'));
+
+      el.btnAlarmDone.addEventListener('click', () => dismissAlarm(true));
+      el.btnAlarmSnooze.addEventListener('click', () => snoozeAlarm(5));
+
+      el.remindersCounterBtn.addEventListener('click', () => {
+        if (el.remindersSection.style.display !== 'none') {
+          el.remindersSection.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          showToast('لا توجد تنبيهات قادمة');
+        }
+      });
+
+      [el.noteModal, el.deleteModal, el.micPermissionModal].forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) overlay.classList.remove('open');
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) checkReminders();
+      });
+      window.addEventListener('focus', checkReminders);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setSpeechLanguage(speechLang);
+      loadNotes();
+      setupEventListeners();
+      checkExistingPermission();
+      setInterval(checkReminders, 1000);
+    });
+  </script>
+
+
+</body></html>
